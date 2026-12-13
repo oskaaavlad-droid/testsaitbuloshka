@@ -1,0 +1,235 @@
+/* ---------- living products: cartoon limbs ---------- */
+
+.mascot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  isolation: isolate;
+}
+
+.mascot__body {
+  position: absolute;
+  inset: 9%;
+  display: block;
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: inset 0 -10px 22px -12px rgba(44, 26, 16, 0.45), 0 4px 10px -6px rgba(44, 26, 16, 0.5);
+  z-index: 2;
+}
+
+.mascot--round .mascot__body {
+  border-radius: 50%;
+}
+
+.mascot__body img {
+  transform: scale(1.06);
+}
+
+.mascot__shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.55), transparent 46%);
+  pointer-events: none;
+}
+
+/* --- cartoon face --- */
+.mascot__face {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 68%;
+  aspect-ratio: 1.5;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.mascot__eye {
+  position: absolute;
+  top: 26%;
+  width: 15%;
+  aspect-ratio: 1;
+  background: #36200f;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+  animation: mascot-blink 4.6s infinite;
+}
+
+.mascot__eye--l {
+  left: 22%;
+}
+.mascot__eye--r {
+  right: 22%;
+}
+
+.mascot__eye::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  top: 16%;
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.95;
+}
+
+.mascot__blush {
+  position: absolute;
+  top: 47%;
+  width: 17%;
+  aspect-ratio: 1.5;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 112, 106, 0.72), rgba(226, 112, 106, 0) 72%);
+}
+
+.mascot__blush--l {
+  left: 6%;
+}
+.mascot__blush--r {
+  right: 6%;
+}
+
+.mascot__smile {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 22%;
+  aspect-ratio: 1.6;
+  transform: translateX(-50%);
+  border-bottom: 2.6px solid #36200f;
+  border-radius: 0 0 60% 60% / 0 0 90% 90%;
+  opacity: 0.85;
+}
+
+@keyframes mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* --- limbs --- */
+.mascot__arm-holder {
+  position: absolute;
+  top: 26%;
+  width: 40%;
+  height: 54%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mascot__arm-holder--l {
+  left: -23%;
+  transform-origin: 88% 72%;
+}
+.mascot__arm-holder--r {
+  right: -23%;
+  transform-origin: 12% 72%;
+}
+
+.mascot__arm {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mascot__arm--l {
+  transform: scaleX(-1) rotate(-6deg);
+}
+.mascot__arm--r {
+  transform: rotate(-6deg);
+}
+
+.mascot__legs {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56%;
+  height: 26%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mascot__leg {
+  width: 42%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mascot__leg--l {
+  transform: rotate(4deg);
+  transform-origin: 50% 0;
+}
+.mascot__leg--r {
+  transform: scaleX(-1) rotate(4deg);
+  transform-origin: 50% 0;
+}
+
+/* waving: alternating rotation on the shoulders */
+.mascot__arm-holder--l {
+  animation: mascot-wave-l 1.15s var(--ease-soft) infinite;
+}
+.mascot__arm-holder--r {
+  animation: mascot-wave-r 1.15s var(--ease-soft) infinite 0.16s;
+}
+
+@keyframes mascot-wave-l {
+  0%,
+  100% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+
+@keyframes mascot-wave-r {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+.mascot__leg--l {
+  animation: mascot-step-l 0.62s ease-in-out infinite;
+}
+.mascot__leg--r {
+  animation: mascot-step-r 0.62s ease-in-out infinite;
+}
+
+@keyframes mascot-step-l {
+  0%,
+  100% {
+    transform: rotate(9deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-12deg) translateY(-6%);
+  }
+}
+@keyframes mascot-step-r {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(9deg) translateY(-3%);
+  }
+  50% {
+    transform: scaleX(-1) rotate(-12deg) translateY(2%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot__arm-holder,
+  .mascot__leg {
+    animation: none !important;
+  }
+}

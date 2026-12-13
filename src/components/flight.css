@@ -1,0 +1,220 @@
+/* ---------- flying living products ---------- */
+
+.flight-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 120;
+  overflow: hidden;
+  /* keep the layer cheap on mobile */
+  contain: strict;
+}
+
+.flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w, 76px);
+  height: var(--h, 76px);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 14px 18px rgba(74, 46, 28, 0.28));
+}
+
+.flight__mascot {
+  position: absolute;
+  inset: 0;
+}
+
+.flight__trail {
+  position: absolute;
+  inset: -18% -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 230, 0.9), rgba(255, 236, 208, 0.35) 45%, transparent 70%);
+  z-index: -1;
+  animation: flight-trail 1.4s ease-out forwards;
+}
+
+@keyframes flight-trail {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.flight__spark {
+  position: absolute;
+  font-size: calc(var(--w, 76px) * 0.3);
+  line-height: 1;
+  color: var(--caramel-300);
+  text-shadow: 0 0 8px rgba(255, 245, 225, 0.9);
+  opacity: 0;
+  -webkit-text-stroke: 0.5px rgba(177, 116, 58, 0.5);
+}
+
+.flight__spark--a {
+  top: -6%;
+  right: -12%;
+  animation: flight-spark 1.05s ease-in-out infinite;
+}
+
+.flight__spark--b {
+  bottom: 2%;
+  left: -14%;
+  animation: flight-spark 1.15s ease-in-out infinite 0.22s;
+  font-size: calc(var(--w, 76px) * 0.22);
+}
+
+@keyframes flight-spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-10deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1) rotate(12deg);
+  }
+  70% {
+    opacity: 0.5;
+    transform: scale(0.85) rotate(-4deg);
+  }
+}
+
+/* ---------- basket button ---------- */
+
+.basket-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 16px 0 13px;
+  border-radius: 999px;
+  background: var(--choco);
+  color: var(--cream-50);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 10px 22px -14px rgba(44, 26, 16, 0.9);
+  transition: transform 0.4s var(--ease-out), background-color 0.3s, box-shadow 0.4s var(--ease-out);
+}
+
+.basket-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -16px rgba(44, 26, 16, 0.85);
+}
+
+.basket-btn__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+
+.basket-btn__count {
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--caramel);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.basket-btn[data-bumped='true'] .basket-btn__icon {
+  animation: basket-bump 0.62s var(--ease-spring);
+}
+
+.basket-btn[data-bumped='true'] .basket-btn__count {
+  animation: count-pop 0.62s var(--ease-spring);
+}
+
+@keyframes basket-bump {
+  0% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+  26% {
+    transform: translateY(-9px) scale(1.18) rotate(-8deg);
+  }
+  52% {
+    transform: translateY(2px) scale(0.94) rotate(5deg);
+  }
+  78% {
+    transform: translateY(-3px) scale(1.05) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes count-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.5);
+  }
+  60% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* the basket emits a little ring when something lands in it */
+.basket-btn__ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  border: 2px solid var(--caramel-300);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.basket-btn[data-bumped='true'] .basket-btn__ring {
+  animation: basket-ring 0.75s ease-out;
+}
+
+@keyframes basket-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* mobile floating basket */
+.basket-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: none;
+}
+
+.basket-fab .basket-btn {
+  height: 52px;
+  padding-inline: 16px 18px;
+  box-shadow: 0 14px 30px -12px rgba(44, 26, 16, 0.75);
+}
+
+@media (max-width: 860px) {
+  .basket-fab {
+    display: block;
+  }
+}

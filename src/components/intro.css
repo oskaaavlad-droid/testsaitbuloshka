@@ -1,0 +1,401 @@
+/* =============== signature intro: the page-turn greeting =============== */
+
+html.intro-lock,
+html.intro-lock body {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  perspective: 1350px;
+  perspective-origin: 96% 48%;
+  overflow: hidden;
+  background: #fdfaf4;
+}
+
+/* ---------- the paper sheet ---------- */
+
+.fold.is-turning .fold__texture,
+.fold.is-turning .fold__spec {
+  opacity: 0;
+}
+
+.fold {
+  --shade: 0.08;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.fold__sheet {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* hinged on the right edge, like a page being turned */
+  transform-origin: 100% 50%;
+  will-change: transform;
+}
+
+.fold__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.fold__face--white {
+  background:
+    radial-gradient(120% 90% at 100% 50%, rgba(233, 214, 186, 0.55), rgba(255, 253, 248, 0) 52%),
+    linear-gradient(100deg, #ffffff 0%, #fffefa 62%, #fdf9f2 100%);
+}
+
+.fold__texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(circle at 50% 50%, rgba(140, 108, 70, 0.05) 0.6px, transparent 0.7px),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.6) 0.8px, transparent 1px);
+  background-size: 5px 5px, 7px 7px;
+}
+
+.fold__spec {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 26%, rgba(255, 255, 255, 0.95), transparent 54%),
+    linear-gradient(200deg, rgba(255, 244, 226, 0.45), transparent 46%);
+}
+
+/* the crisp curled edge that appears as the sheet lifts */
+.fold__curl {
+  position: absolute;
+  isolation: isolate;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  background: radial-gradient(120% 100% at 100% 50%, rgba(196, 165, 124, 0.75), rgba(247, 238, 224, 0.15) 46%, rgba(255, 253, 248, 0) 78%);
+  box-shadow: inset -26px 0 60px -26px rgba(138, 90, 47, 0.55);
+  transform: translateZ(1px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.fold__face--linen {
+  transform: rotateY(180deg);
+  background: linear-gradient(115deg, #f7ecd9 0%, #efdcc0 46%, #e2c7a0 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 90px rgba(160, 118, 74, 0.28);
+}
+
+.fold__linen-strand {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(0deg, rgba(120, 84, 46, 0.1) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120, 84, 46, 0.1) 0 1px, transparent 1px 4px);
+}
+
+.fold__stamp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 42px 52px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(138, 90, 47, 0.3);
+  background: rgba(255, 251, 244, 0.3);
+  color: #7b5127;
+  transform: rotateY(180deg) rotate(-6deg);
+}
+
+.fold__stamp-year {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.fold__stamp-name {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 6vw, 58px);
+  font-style: italic;
+  line-height: 1;
+}
+
+.fold__stamp-sub {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  opacity: 0.7;
+}
+
+/* shadow the sheet casts onto the bakery behind it */
+.fold__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 60% 90% at 62% 50%, rgba(58, 34, 18, 0.4), rgba(58, 34, 18, 0.14) 46%, rgba(58, 34, 18, 0) 74%);
+  opacity: 0.08;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ---------- the croissant character ---------- */
+
+.intro__char {
+  position: absolute;
+  left: 56%;
+  top: 50%;
+  width: min(320px, 52vw);
+  margin-left: calc(min(320px, 52vw) / -2);
+  margin-top: calc(min(320px, 52vw) * -0.44);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  z-index: 3;
+}
+
+.intro__char .wc {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* once the turn starts, freeze the idle animation so it can't skew the grab */
+.intro__char.is-turning .wc__arm--l,
+.intro__char.is-turning .wc__arm--r,
+.intro__char.is-turning .wc__body,
+.intro__char.is-turning .wc__leg--l,
+.intro__char.is-turning .wc__leg--r {
+  animation-play-state: paused;
+}
+
+.intro__char-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -6%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(122, 84, 46, 0.32), transparent 70%);
+  filter: blur(3px);
+}
+
+/* waving */
+.wc__arm--l {
+  transform-origin: 62px 180px;
+  animation: wc-wave-l 0.7s var(--ease-soft) infinite;
+}
+.wc__arm--r {
+  transform-origin: 258px 180px;
+  animation: wc-wave-r 0.7s var(--ease-soft) infinite 0.1s;
+}
+
+@keyframes wc-wave-l {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes wc-wave-r {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+.wc__body {
+  transform-origin: 150px 200px;
+  animation: wc-breathe 2.4s ease-in-out infinite;
+}
+@keyframes wc-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  50% {
+    transform: scale(1.015, 0.985) translateY(2px);
+  }
+}
+
+.wc__eyes {
+  transform-origin: 150px 156px;
+  animation: wc-blink 4.2s infinite;
+}
+@keyframes wc-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.12);
+  }
+}
+
+.wc__leg--l,
+.wc__leg--r {
+  animation: wc-tap 0.9s ease-in-out infinite;
+  transform-origin: 150px 205px;
+}
+.wc__leg--r {
+  animation-delay: 0.14s;
+}
+@keyframes wc-tap {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+}
+
+/* speech bubble */
+.intro__wish {
+  position: absolute;
+  left: 72%;
+  top: -4%;
+  width: max-content;
+  max-width: 60vw;
+  will-change: transform, opacity;
+}
+
+.intro__wish-bubble {
+  position: relative;
+  display: block;
+  padding: 12px 22px;
+  border-radius: 20px 20px 20px 5px;
+  background: #fff;
+  color: #8a5a2f;
+  font-family: var(--font-hand);
+  font-size: clamp(23px, 3.6vw, 34px);
+  line-height: 1;
+  box-shadow: 0 12px 26px -14px rgba(74, 46, 28, 0.3), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  transform-origin: 0% 100%;
+  animation: wish-pop 2s var(--ease-spring) both;
+}
+
+.intro__wish-bubble i {
+  position: absolute;
+  left: -2px;
+  bottom: -12px;
+  width: 0;
+  height: 0;
+  border: 9px solid transparent;
+  border-top-color: #fff;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+@keyframes wish-pop {
+  0% {
+    transform: scale(0.55) rotate(-6deg);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.04) rotate(1deg);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* warm sunrise flash used for the hand-off */
+.intro__flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 66% 44%, rgba(255, 247, 231, 1), rgba(250, 238, 216, 0.94) 45%, rgba(244, 227, 200, 0.9));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.intro__skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 6;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 90, 47, 0.22);
+  background: rgba(255, 253, 248, 0.95);
+  color: #8a5a2f;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  transition: opacity 0.25s, background-color 0.25s;
+}
+
+.intro__skip:hover {
+  opacity: 1;
+  background: #fff;
+}
+
+/* on touch devices the full-screen sheet is the heaviest thing we own:
+   drop the fine grain and specular layers, keep the page-turn silhouette */
+@media (pointer: coarse), (max-width: 760px) {
+  .fold__texture,
+  .fold__spec {
+    display: none;
+  }
+  .fold__curl {
+    width: 58%;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    perspective-origin: 70% 40%;
+  }
+  .intro__wish {
+    left: 62%;
+    top: 12%;
+  }
+  .fold__stamp {
+    padding: 30px 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc__arm--l,
+  .wc__arm--r,
+  .wc__body,
+  .wc__eyes,
+  .wc__leg--l,
+  .wc__leg--r,
+  .intro__wish-bubble {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .intro__char {
+    left: 53%;
+    width: 64vw;
+    margin-left: -32vw;
+    margin-top: -28.2vw;
+  }
+  .intro__wish {
+    left: 60%;
+    top: -10%;
+    transform: scale(0.9);
+  }
+}
