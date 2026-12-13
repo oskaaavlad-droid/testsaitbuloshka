@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "images": "node scripts/build-images.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "build:pages": "BASE_PATH=/testsaitbuloshka/ VITE_HASH_ROUTING=1 npm run build"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.1",

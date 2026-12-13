@@ -7,6 +7,7 @@ import { useCart } from '../lib/cart'
 import { launchFlight } from '../components/FlightLayer'
 import ProductCard from '../components/ProductCard'
 import NotFound from './NotFound'
+import { img } from '../lib/asset'
 
 export default function ProductPage() {
   const { id } = useParams()
@@ -19,11 +20,11 @@ export default function ProductPage() {
 
   const handleAdd = useCallback(() => {
     if (!product) return
-    const img = mediaRef.current?.querySelector('img')
-    const rect = img?.getBoundingClientRect()
+    const thumb = mediaRef.current?.querySelector('img')
+    const rect = thumb?.getBoundingClientRect()
     if (rect) {
       launchFlight({
-        image: `/img/${product.image}-480.webp`,
+        image: img(product.image, 480),
         tone: product.tone,
         variant: product.variant,
         from: { x: rect.left + rect.width * 0.3, y: rect.top + rect.height * 0.3, w: rect.width * 0.4, h: rect.height * 0.4 },

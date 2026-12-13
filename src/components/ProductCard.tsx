@@ -6,6 +6,7 @@ import type { Product } from '../data/products'
 import { price } from '../lib/format'
 import { useCart } from '../lib/cart'
 import { launchFlight } from './FlightLayer'
+import { img } from '../lib/asset'
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { add, qtyOf } = useCart()
@@ -23,7 +24,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
     const rect = (source ?? btnRef.current)?.getBoundingClientRect()
     if (rect) {
       launchFlight({
-        image: `/img/${product.image}-480.webp`,
+        image: img(product.image, 480),
         tone: product.tone,
         variant: product.variant,
         from: { x: rect.left, y: rect.top, w: rect.width, h: rect.height },
@@ -64,7 +65,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
         </span>
         {/* the character peeks out on hover — same family as the flying products */}
         <span className="pcard__mascot" aria-hidden="true">
-          <Mascot src={`/img/${product.image}-480.webp`} tone={product.tone} size={62} variant={product.variant} />
+          <Mascot src={img(product.image, 480)} tone={product.tone} size={62} variant={product.variant} />
         </span>
       </Link>
 

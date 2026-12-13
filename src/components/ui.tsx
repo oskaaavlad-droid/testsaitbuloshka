@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import lqip from '../data/lqip.json'
+import { img } from '../lib/asset'
 
 const LQIP = lqip as Record<string, string>
 
@@ -26,7 +27,7 @@ export function Photo({
   ratio?: string
 }) {
   const [loaded, setLoaded] = useState(false)
-  const srcSet = widths.map((w) => `/img/${name}-${w}.webp ${w}w`).join(', ')
+  const srcSet = widths.map((w) => `${img(name, w)} ${w}w`).join(', ')
   const placeholder = LQIP[name]
   return (
     <span
@@ -34,7 +35,7 @@ export function Photo({
       style={{ aspectRatio: ratio, backgroundImage: placeholder ? `url(data:image/webp;base64,${placeholder})` : undefined }}
     >
       <img
-        src={`/img/${name}-${widths[1] ?? widths[0]}.webp`}
+        src={img(name, widths[1] ?? widths[0])}
         srcSet={srcSet}
         sizes={sizes}
         alt={alt}

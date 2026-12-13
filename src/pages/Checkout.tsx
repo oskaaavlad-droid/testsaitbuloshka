@@ -5,6 +5,7 @@ import { productById } from '../data/products'
 import { price } from '../lib/format'
 import { useCart } from '../lib/cart'
 import { orderGateway, quoteDelivery, type OrderMethod } from '../lib/order'
+import { img } from '../lib/asset'
 
 interface FormState {
   name: string
@@ -337,7 +338,7 @@ export default function Checkout() {
                 if (!p) return null
                 return (
                   <div className="summary__line" key={l.id}>
-                    <img src={`/img/${p.image}-480.webp`} alt="" width={48} height={48} loading="lazy" />
+                    <img src={img(p.image, 480)} alt="" width={48} height={48} loading="lazy" />
                     <div>
                       <strong>{p.name}</strong>
                       <span>

@@ -1,6 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
 
 // self-hosted fonts, cyrillic + latin subsets
 import '@fontsource/playfair-display/cyrillic-400.css'
@@ -34,15 +33,16 @@ import './components/flight.css'
 import './components/intro.css'
 import './components/layout.css'
 
+import AppRouter from './AppRouter'
 import App from './App'
 import { CartProvider } from './lib/cart'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <AppRouter>
       <CartProvider>
         <App />
       </CartProvider>
-    </BrowserRouter>
+    </AppRouter>
   </StrictMode>,
 )

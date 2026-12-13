@@ -1,7 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+/**
+ * GitHub Pages serves project sites from /<repo>/ — set BASE_PATH when building
+ * for a subpath, or leave it alone for a domain root.
+ */
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   plugins: [react()],
   server: {
     host: '0.0.0.0',

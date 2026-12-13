@@ -6,6 +6,7 @@ import { Icon, Photo, Reveal, Stars } from '../components/ui'
 import ProductCard from '../components/ProductCard'
 import { Mascot } from '../components/Mascot'
 import { CATEGORIES, INGREDIENTS, PRODUCTS, REVIEWS } from '../data/products'
+import { img } from '../lib/asset'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -275,7 +276,7 @@ function LivingFeature() {
               <Photo name="bun-cinnamon" alt="" sizes="260px" widths={[480, 720]} ratio="1 / 1" />
             </div>
             <span className="living__arms" aria-hidden="true">
-              <Mascot src="/img/bun-cinnamon-480.webp" tone="caramel" size={260} limbs="arms" variant="wave" />
+              <Mascot src={img('bun-cinnamon', 480)} tone="caramel" size={260} limbs="arms" variant="wave" />
             </span>
           </div>
           <div className="living__basket">

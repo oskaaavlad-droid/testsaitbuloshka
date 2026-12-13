@@ -6,13 +6,14 @@ import { productById } from '../data/products'
 import { itemsLabel, price } from '../lib/format'
 import type { CartLine } from '../lib/cart'
 import { DELIVERY_FEE, FREE_DELIVERY_FROM } from '../lib/order'
+import { img } from '../lib/asset'
 
 function CartThumb({ id }: { id: string }) {
   const product = productById(id)
   if (!product) return null
   return (
     <span className="cart-line__thumb">
-      <img src={`/img/${product.image}-480.webp`} alt="" loading="lazy" width={72} height={72} />
+      <img src={img(product.image, 480)} alt="" loading="lazy" width={72} height={72} />
     </span>
   )
 }

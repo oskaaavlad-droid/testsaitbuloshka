@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Icon } from '../components/ui'
 import { findOrder, type PlacedOrder } from '../lib/order'
 import { price } from '../lib/format'
+import { img } from '../lib/asset'
 
 const TEREKEV = 'Кранцплатц, 12 · Франкфурт'
 
@@ -112,7 +113,7 @@ export default function Confirmation() {
             <div className="summary__lines" style={{ maxHeight: 'none' }}>
               {order.items.map((item) => (
                 <div className="summary__line" key={item.id}>
-                  <img src={`/img/${item.image}-480.webp`} alt="" width={48} height={48} loading="lazy" />
+                  <img src={img(item.image, 480)} alt="" width={48} height={48} loading="lazy" />
                   <div>
                     <strong>{item.name}</strong>
                     <span>
