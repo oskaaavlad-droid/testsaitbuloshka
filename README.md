@@ -64,3 +64,29 @@ scripts/qa*.mjs, flow.mjs headless-проверки (Playwright + Chromium)
 
 Фотографии продуктов — сгенерированные редакционные кадры, остальные — стоковые снимки; все они проходят
 через `scripts/build-images.mjs`, который приводит их к общей тёплой палитре и режет в адаптивные размеры.
+
+## Публикация на GitHub Pages
+
+Сайт рассчитан на project pages: он живёт по адресу `https://<user>.github.io/<repo>/`.
+
+```bash
+npm run build:pages   # BASE_PATH=/testsaitbuloshka/ + hash-роутинг
+```
+
+В репозитории лежит воркфлоу `.github/workflows/deploy-pages.yml`: на каждый пуш в `main` он собирает
+сайт с правильным `base`, добавляет `404.html` и выкладывает артефакт на Pages.
+
+Почему hash-роутинг (`/#/catalog`): GitHub Pages статичен и не умеет переписывать глубокие ссылки на
+`index.html`. С хешем любая ссылка открывается после перезагрузки без 404.
+
+**Включить Pages:** Settings → Pages → Source = *GitHub Actions* (или дать воркфлоу права
+`pages: write` — он уже прописан). Для **приватного** репозитория Pages доступен только на платном
+тарифе; для бесплатного аккаунта репозиторий должен быть публичным.
+
+### Локальная проверка продакшен-сборки
+
+```bash
+npm run build:pages
+mkdir -p /tmp/pub && cp -r dist /tmp/pub/testsaitbuloshka
+npx serve /tmp/pub     # открыть http://localhost:3000/testsaitbuloshka/
+```
